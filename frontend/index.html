@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendPro | Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <section class="login-page">
+    <div class="login-brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>AttendPro</span>
+      </div>
+      <h1>Professional Attendance Management System</h1>
+      <p>Mark attendance, manage leave requests and track reports, all in one clean and simple dashboard.</p>
+      <ul class="brand-points">
+        <li>Separate Teacher and Student dashboards</li>
+        <li>Secure login with encrypted passwords</li>
+        <li>Online leave application and approval</li>
+        <li>Automatic attendance percentage</li>
+      </ul>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+
+        <!-- ============ LOGIN FORM ============ -->
+        <form id="loginForm" novalidate autocomplete="off">
+          <h2>Welcome Back</h2>
+          <p class="muted">Select your role and sign in to continue.</p>
+
+          <div class="role-switch">
+            <button type="button" class="role-btn active" data-role="teacher">Teacher</button>
+            <button type="button" class="role-btn" data-role="student">Student</button>
+          </div>
+
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" />
+            <small class="field-error" id="errEmail"></small>
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="Enter your password" />
+            <small class="field-error" id="errPass"></small>
+          </div>
+
+          <div class="form-error" id="loginError"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+
+          <p class="switch-text">New student? <button type="button" class="link-btn" id="showRegister">Create an account</button></p>
+
+          <div class="demo-box">
+            <strong>Demo Credentials</strong> <span class="muted">(after running npm run seed)</span>
+            <div class="demo-list">
+              <button type="button" class="demo-chip" data-role="teacher" data-user="teacher@school.edu" data-pass="teacher123">Teacher: teacher@school.edu / teacher123</button>
+              <button type="button" class="demo-chip" data-role="student" data-user="ali@school.edu" data-pass="ali123">Student: ali@school.edu / ali123</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- ============ STUDENT REGISTER FORM ============ -->
+        <form id="registerForm" class="hidden" novalidate autocomplete="off">
+          <h2>Student Registration</h2>
+          <p class="muted">Create your student account.</p>
+
+          <div class="field"><label for="regName">Full Name</label><input type="text" id="regName" placeholder="Your full name" /></div>
+          <div class="field"><label for="regEmail">Email</label><input type="email" id="regEmail" placeholder="you@example.com" /></div>
+          <div class="form-row">
+            <div class="field"><label for="regRoll">Roll Number</label><input type="text" id="regRoll" placeholder="e.g. CS-110" /></div>
+            <div class="field"><label for="regClass">Class</label><input type="text" id="regClass" placeholder="e.g. Class 10-A" /></div>
+          </div>
+          <div class="field"><label for="regPass">Password</label><input type="password" id="regPass" placeholder="At least 6 characters" /></div>
+
+          <div class="form-error" id="registerError"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create Account</button>
+          <p class="switch-text">Already have an account? <button type="button" class="link-btn" id="showLogin">Sign in</button></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
