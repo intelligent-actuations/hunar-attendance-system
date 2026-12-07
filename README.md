@@ -60,6 +60,8 @@ Upar diye gaye structure ke mutabiq in files ko banayein aur un mein code paste 
 - `database.js`
 - `server.js`
 - `public/index.html` (frontend ka code)
+- `public/style.css`
+- `public/script.js`
 
 ### Step 3 — Dependencies install karein
 
