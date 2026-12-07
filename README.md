@@ -44,26 +44,8 @@ npm -v
 
 ## 🚀 Project ko chalane ka tareeqa
 
-### Step 1 — Folder banayein
+### Step 1 — Dependencies install karein
 
-```bash
-mkdir attendance-app
-cd attendance-app
-mkdir public
-```
-
-### Step 2 — Files banayein
-
-Upar diye gaye structure ke mutabiq in files ko banayein aur un mein code paste karein:
-
-- `package.json`
-- `database.js`
-- `server.js`
-- `public/index.html` (frontend ka code)
-- `public/style.css`
-- `public/script.js`
-
-### Step 3 — Dependencies install karein
 
 ```bash
 npm install
@@ -71,7 +53,7 @@ npm install
 
 Yeh command `express`, `sqlite3`, aur `bcryptjs` ko install kar degi.
 
-### Step 4 — Server start karein
+### Step 2 — Server start karein
 
 ```bash
 npm start
@@ -83,7 +65,7 @@ Agar sab theek hua to terminal mein yeh message aayega:
 ✅ Attendance server running at http://localhost:3000
 ```
 
-### Step 5 — Browser mein kholain
+### Step 3 — Browser mein kholain
 
 Browser mein jaayein aur yeh address kholain:
 
