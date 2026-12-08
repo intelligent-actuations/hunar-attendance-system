@@ -70,7 +70,6 @@ input:focus {
 }
 
 /* PASSWORD EYE ICON */
-
 .password-field {
   position: relative;
   display: flex;
@@ -104,8 +103,14 @@ button.password-toggle:hover {
   box-shadow: none;
 }
 
-/* GENERAL BUTTONS */
+.password-help {
+  color: #627b96;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  margin-top: 0.55rem;
+}
 
+/* GENERAL BUTTONS */
 button {
   width: 100%;
   padding: 0.9rem 1rem;
@@ -121,13 +126,18 @@ button {
   margin-top: 0.5rem;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: #0e59b3;
   transform: scale(1.01);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .toggle-link {
@@ -153,7 +163,6 @@ button:active {
 }
 
 /* DASHBOARD */
-
 .attendance-box {
   background: #f8fbff;
   border-radius: 24px;
@@ -188,7 +197,6 @@ button:active {
 }
 
 /* MESSAGES */
-
 .message {
   font-size: 0.9rem;
   padding: 0.8rem;
@@ -209,7 +217,6 @@ button:active {
 }
 
 /* LOGOUT */
-
 .logout-btn {
   background: transparent;
   color: #6d8bb0;
@@ -223,14 +230,13 @@ button:active {
   text-decoration: underline;
 }
 
-.logout-btn:hover {
+.logout-btn:hover:not(:disabled) {
   background: transparent;
   color: #b52b2b;
   transform: none;
 }
 
 /* FOOTER */
-
 .divider {
   display: flex;
   align-items: center;

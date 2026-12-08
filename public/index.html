@@ -5,115 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Attendance System</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
   <div class="app-container" id="app">
-
     <h1>📋 Attendance</h1>
     <div class="subhead">Mark your presence, instantly</div>
-
-    <div id="globalMessage" class="message hidden"></div>
+    <div id="globalMessage" class="message hidden" role="status" aria-live="polite"></div>
 
     <!-- LOGIN SECTION -->
     <div id="loginSection">
-
       <div class="section">
         <label for="loginEmail">Email</label>
-        <input type="email" id="loginEmail"
-          placeholder="student@example.com" autocomplete="email">
+        <input type="email" id="loginEmail" placeholder="student@example.com" autocomplete="email">
       </div>
-
       <div class="section">
         <label for="loginPassword">Password</label>
-
         <div class="password-field">
-          <input type="password" id="loginPassword"
-            placeholder="••••••••" autocomplete="current-password">
-
-          <button type="button" class="password-toggle"
-            data-target="loginPassword" aria-label="Show password">
-            👁️
-          </button>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Show password">👁️</button>
         </div>
       </div>
-
       <button id="loginBtn">Log in</button>
-
-      <div class="toggle-link">
-        New here? <a id="showRegisterLink">Create an account</a>
-      </div>
-
+      <div class="toggle-link">New here? <a href="#" id="showRegisterLink">Create an account</a></div>
     </div>
 
     <!-- REGISTER SECTION -->
     <div id="registerSection" class="hidden">
-
       <div class="section">
         <label for="regName">Full name</label>
-        <input type="text" id="regName"
-          placeholder="Alex Johnson" autocomplete="name">
+        <input type="text" id="regName" placeholder="Alex Johnson" autocomplete="name">
       </div>
-
       <div class="section">
         <label for="regEmail">Email</label>
-        <input type="email" id="regEmail"
-          placeholder="student@example.com" autocomplete="email">
+        <input type="email" id="regEmail" placeholder="student@example.com" autocomplete="email">
       </div>
-
       <div class="section">
-        <label for="regPassword">Password (min 4 chars)</label>
-
+        <label for="regPassword">Password</label>
         <div class="password-field">
-          <input type="password" id="regPassword"
-            placeholder="••••••••" autocomplete="new-password">
-
-          <button type="button" class="password-toggle"
-            data-target="regPassword" aria-label="Show password">
-            👁️
-          </button>
+          <input type="password" id="regPassword" placeholder="Create a strong password"
+            autocomplete="new-password" minlength="8" aria-describedby="passwordHelp">
+          <button type="button" class="password-toggle" data-target="regPassword" aria-label="Show password">👁️</button>
         </div>
+        <p class="password-help" id="passwordHelp">
+          Minimum 8 characters, including at least 1 alphabet, 1 number, and 1 special symbol.
+        </p>
       </div>
-
       <button id="registerBtn">Register</button>
-
-      <div class="toggle-link">
-        Already registered? <a id="showLoginLink">Log in</a>
-      </div>
-
+      <div class="toggle-link">Already registered? <a href="#" id="showLoginLink">Log in</a></div>
     </div>
 
     <!-- DASHBOARD -->
     <div id="dashboardSection" class="hidden">
-
       <div class="attendance-box">
-
         <div class="status-badge" id="userBadge">Logged in</div>
-
         <div class="welcome-message" id="welcomeName"></div>
-
         <div class="date-display" id="todayDate"></div>
-
         <div style="margin: 1.5rem 0 0.5rem;">
-          <button id="markAttendanceBtn"
-            style="background: #0b6b3b;">
-            ✅ Mark attendance for today
-          </button>
+          <button id="markAttendanceBtn" style="background: #0b6b3b;">✅ Mark attendance for today</button>
         </div>
-
         <button id="logoutBtn" class="logout-btn">Log out</button>
-
       </div>
-
     </div>
 
-    <div class="divider">
-      <span>secure &nbsp;•&nbsp; simple</span>
-    </div>
-
+    <div class="divider"><span>secure &nbsp;•&nbsp; simple</span></div>
   </div>
-
-  <script src="script.js"></script>
-
 </body>
 </html>
