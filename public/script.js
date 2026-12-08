@@ -13,21 +13,20 @@
       const globalMessage = document.getElementById('globalMessage');
 
       // Login type selection
-const roleSelection = document.getElementById('roleSelection');
-const studentChoiceBtn = document.getElementById('studentChoiceBtn');
-const teacherChoiceBtn = document.getElementById('teacherChoiceBtn');
+
 
       // Login fields
       const loginEmail = document.getElementById('loginEmail');
       const loginPassword = document.getElementById('loginPassword');
       const loginBtn = document.getElementById('loginBtn');
+      const loginRole = document.getElementById('loginRole');
 
       // Register fields
       const regName = document.getElementById('regName');
       const regEmail = document.getElementById('regEmail');
       const regPassword = document.getElementById('regPassword');
       const registerBtn = document.getElementById('registerBtn');
-
+     const registerRole = document.getElementById('registerRole');
       // Dashboard
       const welcomeName = document.getElementById('welcomeName');
       const todayDate = document.getElementById('todayDate');
@@ -56,7 +55,7 @@ const teacherChoiceBtn = document.getElementById('teacherChoiceBtn');
       }
 
       function showLogin() {
-    roleSelection.classList.add('hidden');
+    
     loginSection.classList.remove('hidden');
     registerSection.classList.add('hidden');
     dashboardSection.classList.add('hidden');
@@ -84,27 +83,45 @@ const teacherChoiceBtn = document.getElementById('teacherChoiceBtn');
       }
 
       // ---------- API CALLS ----------
-      async function apiLogin(email, password) {
-        const res = await fetch(`${API_BASE}/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Login failed');
-        return data; // { id, name, email }
-      }
+     async function apiLogin(email, password, role) {
+    const endpoint = role === 'teacher'
+        ? '/teacher/login'
+        : '/login';
 
-      async function apiRegister(name, email, password) {
-        const res = await fetch(`${API_BASE}/register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, password })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Registration failed');
-        return data;
-      }
+    const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || 'Login failed');
+    }
+
+    return data;
+}
+
+     async function apiRegister(name, email, password, role) {
+    const endpoint = role === 'teacher'
+        ? '/teacher/register'
+        : '/register';
+
+    const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || 'Registration failed');
+    }
+
+    return data;
+}
 
       async function apiMarkAttendance(userId) {
         const res = await fetch(`${API_BASE}/attendance`, {
@@ -122,14 +139,7 @@ const teacherChoiceBtn = document.getElementById('teacherChoiceBtn');
       // ---------- ROLE SELECTION ----------
 
 // Student Login button
-studentChoiceBtn.addEventListener('click', () => {
-    showLogin();
-});
 
-// Teacher Login button
-teacherChoiceBtn.addEventListener('click', () => {
-    showMessage('Teacher login is coming next!', 'success');
-});
       // Login
       loginBtn.addEventListener('click', async () => {
         const email = loginEmail.value.trim();
@@ -139,8 +149,15 @@ teacherChoiceBtn.addEventListener('click', () => {
           return;
         }
         try {
-          const user = await apiLogin(email, password);
-          showDashboard(user);
+        const role = loginRole.value;
+const user = await apiLogin(email, password, role);
+
+if (role === 'teacher') {
+    window.location.href = '/teacher-dashboard.html';
+    return;
+}
+
+showDashboard(user);
           // clear login fields
           loginEmail.value = '';
           loginPassword.value = '';
@@ -163,9 +180,19 @@ teacherChoiceBtn.addEventListener('click', () => {
           showMessage('Password must be at least 4 characters', 'error');
           return;
         }
+        const role = registerRole.value;
         try {
-          const user = await apiRegister(name, email, password);
-          showDashboard(user);
+          
+const user = await apiRegister(name, email, password, role);
+
+if (role === 'teacher') {
+    showLogin();
+    loginRole.value = 'teacher';
+    loginEmail.value = email;
+    showMessage('Teacher account created! Please log in.', 'success');
+} else {
+    showDashboard(user);
+}
           // clear register fields
           regName.value = '';
           regEmail.value = '';
@@ -211,10 +238,7 @@ teacherChoiceBtn.addEventListener('click', () => {
 
       // ---------- INIT ----------
      // Show role selection by default
-roleSelection.classList.remove('hidden');
-loginSection.classList.add('hidden');
-registerSection.classList.add('hidden');
-dashboardSection.classList.add('hidden');
+showLogin();
 
       // Pressing Enter on login fields triggers login
       [loginEmail, loginPassword].forEach(el => {
