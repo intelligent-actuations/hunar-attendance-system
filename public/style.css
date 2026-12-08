@@ -1,222 +1,257 @@
- 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: #f0f4fa;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 1rem;
-    }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
 
-    .app-container {
-      background: white;
-      max-width: 460px;
-      width: 100%;
-      border-radius: 28px;
-      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12);
-      padding: 2rem 1.8rem;
-      transition: all 0.2s;
-    }
+.app-container {
+  background: white;
+  max-width: 460px;
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(0, 20, 40, 0.12);
+  padding: 2rem 1.8rem;
+}
 
-    h1 {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: #0b2b4f;
-      text-align: center;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
+h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0b2b4f;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
 
-    .subhead {
-      text-align: center;
-      color: #4e6b8b;
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid #dbe4ee;
-      padding-bottom: 1.2rem;
-    }
+.subhead {
+  text-align: center;
+  color: #4e6b8b;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #dbe4ee;
+  padding-bottom: 1.2rem;
+}
 
-    .section {
-      margin-bottom: 1.5rem;
-    }
+.section {
+  margin-bottom: 1.5rem;
+}
 
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #1f3a5f;
-      margin-bottom: 0.3rem;
-    }
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f3a5f;
+  margin-bottom: 0.3rem;
+}
 
-    input {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      font-size: 1rem;
-      border: 1.5px solid #d0ddea;
-      border-radius: 16px;
-      background: #ffffff;
-      transition: 0.2s;
-      outline: none;
-      color: #0a1e33;
-    }
+input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  border: 1.5px solid #d0ddea;
+  border-radius: 16px;
+  background: white;
+  outline: none;
+  color: #0a1e33;
+  transition: 0.2s;
+}
 
-    input:focus {
-      border-color: #1b6ed0;
-      box-shadow: 0 0 0 4px rgba(27, 110, 208, 0.1);
-    }
+input:focus {
+  border-color: #1b6ed0;
+  box-shadow: 0 0 0 4px rgba(27, 110, 208, 0.1);
+}
 
-    button {
-      width: 100%;
-      padding: 0.9rem 1rem;
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 40px;
-      background: #1b6ed0;
-      color: white;
-      cursor: pointer;
-      transition: 0.15s;
-      box-shadow: 0 6px 14px rgba(27, 110, 208, 0.25);
-      margin-top: 0.5rem;
-    }
+/* PASSWORD EYE ICON */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 
-    button:hover {
-      background: #0e59b3;
-      transform: scale(1.01);
-    }
+.password-field input {
+  padding-right: 50px;
+}
 
-    button:active {
-      transform: scale(0.98);
-    }
+button.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 14%;
+  width: auto;
+  min-width: 35px;
+  margin: 0;
+  padding: 5px;
+  background: transparent;
+  color: #1f3a5f;
+  border: none;
+  box-shadow: none;
+  font-size: 20px;
+  cursor: pointer;
+}
 
-    button.secondary {
-      background: #eaf1fb;
-      color: #1b6ed0;
-      box-shadow: none;
-      border: 1.5px solid #c1d6f0;
-    }
+button.password-toggle:hover {
+  background: transparent;
+  transform: translateY(-50%);
+  box-shadow: none;
+}
 
-    button.secondary:hover {
-      background: #dce8fa;
-    }
+.password-help {
+  color: #627b96;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  margin-top: 0.55rem;
+}
 
-    .toggle-link {
-      text-align: center;
-      margin-top: 1.5rem;
-      font-size: 0.95rem;
-      color: #3b5c7e;
-    }
+/* GENERAL BUTTONS */
+button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 40px;
+  background: #1b6ed0;
+  color: white;
+  cursor: pointer;
+  transition: 0.15s;
+  box-shadow: 0 6px 14px rgba(27, 110, 208, 0.25);
+  margin-top: 0.5rem;
+}
 
-    .toggle-link a {
-      color: #1b6ed0;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
+button:hover:not(:disabled) {
+  background: #0e59b3;
+  transform: scale(1.01);
+}
 
-    .toggle-link a:hover {
-      text-decoration: underline;
-    }
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
 
-    .hidden {
-      display: none !important;
-    }
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 
-    .attendance-box {
-      background: #f8fbff;
-      border-radius: 24px;
-      padding: 1.8rem 1rem;
-      margin: 1.2rem 0;
-      text-align: center;
-      border: 1px solid #d5e4f5;
-    }
+.toggle-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #3b5c7e;
+}
 
-    .status-badge {
-      display: inline-block;
-      background: #d4e6fa;
-      color: #0a3d6b;
-      padding: 0.4rem 1rem;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
+.toggle-link a {
+  color: #1b6ed0;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
 
-    .welcome-message {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #0b2b4f;
-      margin-bottom: 0.4rem;
-    }
+.toggle-link a:hover {
+  text-decoration: underline;
+}
 
-    .message {
-      font-size: 0.9rem;
-      padding: 0.8rem;
-      border-radius: 12px;
-      margin-top: 1rem;
-      text-align: center;
-      font-weight: 500;
-    }
+.hidden {
+  display: none !important;
+}
 
-    .message.error {
-      background: #ffe8e8;
-      color: #b52b2b;
-    }
+/* DASHBOARD */
+.attendance-box {
+  background: #f8fbff;
+  border-radius: 24px;
+  padding: 1.8rem 1rem;
+  margin: 1.2rem 0;
+  text-align: center;
+  border: 1px solid #d5e4f5;
+}
 
-    .message.success {
-      background: #e0f5e9;
-      color: #0b6b3b;
-    }
+.status-badge {
+  display: inline-block;
+  background: #d4e6fa;
+  color: #0a3d6b;
+  padding: 0.4rem 1rem;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
 
-    .logout-btn {
-      background: transparent;
-      color: #6d8bb0;
-      box-shadow: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.5rem;
-      margin-top: 0.8rem;
-      width: auto;
-      display: inline-block;
-      text-decoration: underline;
-    }
+.welcome-message {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0b2b4f;
+  margin-bottom: 0.4rem;
+}
 
-    .logout-btn:hover {
-      background: transparent;
-      color: #b52b2b;
-      transform: none;
-    }
+.date-display {
+  font-size: 0.85rem;
+  color: #6d8bb0;
+  margin-top: 0.25rem;
+}
 
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      color: #9bb1c7;
-      font-size: 0.8rem;
-      margin: 1.2rem 0;
-    }
+/* MESSAGES */
+.message {
+  font-size: 0.9rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
 
-    .divider::before,
-    .divider::after {
-      content: '';
-      flex: 1;
-      border-bottom: 1px solid #dbe4ee;
-    }
+.message.error {
+  background: #ffe8e8;
+  color: #b52b2b;
+}
 
-    .divider span {
-      padding: 0 1rem;
-    }
+.message.success {
+  background: #e0f5e9;
+  color: #0b6b3b;
+}
 
-    .date-display {
-      font-size: 0.85rem;
-      color: #6d8bb0;
-      margin-top: 0.25rem;
-    }
-  
+/* LOGOUT */
+.logout-btn {
+  background: transparent;
+  color: #6d8bb0;
+  box-shadow: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.5rem;
+  margin-top: 0.8rem;
+  width: auto;
+  display: inline-block;
+  text-decoration: underline;
+}
+
+.logout-btn:hover:not(:disabled) {
+  background: transparent;
+  color: #b52b2b;
+  transform: none;
+}
+
+/* FOOTER */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #9bb1c7;
+  font-size: 0.8rem;
+  margin: 1.2rem 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #dbe4ee;
+}
+
+.divider span {
+  padding: 0 1rem;
+}
