@@ -12,6 +12,11 @@
       const dashboardSection = document.getElementById('dashboardSection');
       const globalMessage = document.getElementById('globalMessage');
 
+      // Login type selection
+const roleSelection = document.getElementById('roleSelection');
+const studentChoiceBtn = document.getElementById('studentChoiceBtn');
+const teacherChoiceBtn = document.getElementById('teacherChoiceBtn');
+
       // Login fields
       const loginEmail = document.getElementById('loginEmail');
       const loginPassword = document.getElementById('loginPassword');
@@ -51,11 +56,12 @@
       }
 
       function showLogin() {
-        loginSection.classList.remove('hidden');
-        registerSection.classList.add('hidden');
-        dashboardSection.classList.add('hidden');
-        clearMessage();
-      }
+    roleSelection.classList.add('hidden');
+    loginSection.classList.remove('hidden');
+    registerSection.classList.add('hidden');
+    dashboardSection.classList.add('hidden');
+    clearMessage();
+}
 
       function showRegister() {
         loginSection.classList.add('hidden');
@@ -112,6 +118,18 @@
       }
 
       // ---------- EVENT HANDLERS ----------
+
+      // ---------- ROLE SELECTION ----------
+
+// Student Login button
+studentChoiceBtn.addEventListener('click', () => {
+    showLogin();
+});
+
+// Teacher Login button
+teacherChoiceBtn.addEventListener('click', () => {
+    showMessage('Teacher login is coming next!', 'success');
+});
       // Login
       loginBtn.addEventListener('click', async () => {
         const email = loginEmail.value.trim();
@@ -192,8 +210,11 @@
       });
 
       // ---------- INIT ----------
-      // Show login by default
-      showLogin();
+     // Show role selection by default
+roleSelection.classList.remove('hidden');
+loginSection.classList.add('hidden');
+registerSection.classList.add('hidden');
+dashboardSection.classList.add('hidden');
 
       // Pressing Enter on login fields triggers login
       [loginEmail, loginPassword].forEach(el => {
