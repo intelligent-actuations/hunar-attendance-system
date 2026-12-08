@@ -9,70 +9,111 @@
 <body>
 
   <div class="app-container" id="app">
-    <!-- Header -->
+
     <h1>📋 Attendance</h1>
     <div class="subhead">Mark your presence, instantly</div>
 
-    <!-- GLOBAL MESSAGE AREA (for errors/success) -->
     <div id="globalMessage" class="message hidden"></div>
 
-    <!-- ========== LOGIN SECTION ========== -->
+    <!-- LOGIN SECTION -->
     <div id="loginSection">
+
       <div class="section">
         <label for="loginEmail">Email</label>
-        <input type="email" id="loginEmail" placeholder="student@example.com" autocomplete="email">
+        <input type="email" id="loginEmail"
+          placeholder="student@example.com" autocomplete="email">
       </div>
+
       <div class="section">
         <label for="loginPassword">Password</label>
-        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+
+        <div class="password-field">
+          <input type="password" id="loginPassword"
+            placeholder="••••••••" autocomplete="current-password">
+
+          <button type="button" class="password-toggle"
+            data-target="loginPassword" aria-label="Show password">
+            👁️
+          </button>
+        </div>
       </div>
+
       <button id="loginBtn">Log in</button>
+
       <div class="toggle-link">
         New here? <a id="showRegisterLink">Create an account</a>
       </div>
+
     </div>
 
-    <!-- ========== REGISTER SECTION ========== -->
+    <!-- REGISTER SECTION -->
     <div id="registerSection" class="hidden">
+
       <div class="section">
         <label for="regName">Full name</label>
-        <input type="text" id="regName" placeholder="Alex Johnson" autocomplete="name">
+        <input type="text" id="regName"
+          placeholder="Alex Johnson" autocomplete="name">
       </div>
+
       <div class="section">
         <label for="regEmail">Email</label>
-        <input type="email" id="regEmail" placeholder="student@example.com" autocomplete="email">
+        <input type="email" id="regEmail"
+          placeholder="student@example.com" autocomplete="email">
       </div>
+
       <div class="section">
         <label for="regPassword">Password (min 4 chars)</label>
-        <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password">
+
+        <div class="password-field">
+          <input type="password" id="regPassword"
+            placeholder="••••••••" autocomplete="new-password">
+
+          <button type="button" class="password-toggle"
+            data-target="regPassword" aria-label="Show password">
+            👁️
+          </button>
+        </div>
       </div>
+
       <button id="registerBtn">Register</button>
+
       <div class="toggle-link">
         Already registered? <a id="showLoginLink">Log in</a>
       </div>
+
     </div>
 
-    <!-- ========== DASHBOARD (after login) ========== -->
+    <!-- DASHBOARD -->
     <div id="dashboardSection" class="hidden">
+
       <div class="attendance-box">
+
         <div class="status-badge" id="userBadge">Logged in</div>
+
         <div class="welcome-message" id="welcomeName"></div>
+
         <div class="date-display" id="todayDate"></div>
+
         <div style="margin: 1.5rem 0 0.5rem;">
-          <button id="markAttendanceBtn" style="background: #0b6b3b; box-shadow: 0 6px 14px rgba(11, 107, 59, 0.25);">
+          <button id="markAttendanceBtn"
+            style="background: #0b6b3b;">
             ✅ Mark attendance for today
           </button>
         </div>
+
         <button id="logoutBtn" class="logout-btn">Log out</button>
+
       </div>
+
     </div>
 
-    <!-- Footer note -->
-    <div class="divider"><span>secure &nbsp;•&nbsp; simple</span></div>
+    <div class="divider">
+      <span>secure &nbsp;•&nbsp; simple</span>
+    </div>
+
   </div>
 
- <script src="script.js">
+  <script src="script.js"></script>
 
- </script>
 </body>
 </html>
